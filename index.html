@@ -1,13 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Krushna-Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krushna Dinkar Boinwad · Software Engineer & Systems Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- STICKY NAV -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">Krushna Boinwad</a>
+      <nav class="nav">
+        <a href="#work">Projects</a>
+        <a href="#cp">Competitive Programming</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="mono muted small">Entrance hall</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Krushna<br />Boinwad</h1>
+        <p class="subtitle">Software Engineer &amp; Systems Builder</p>
+        <p class="mono muted small meta">
+          Pune, India · VIT Pune, B.Tech AI &amp; Data Science 2024–2028 · CGPA 8.89/10
+        </p>
+        <p class="serif italic tagline">
+          I build high-performance systems, backend engines, and AI-driven platforms at the
+          intersection of low-level C++ and scalable web architecture.
+        </p>
+        <div class="cta-row">
+          <a href="#work" class="btn-primary">Projects →</a>
+          <a href="https://github.com/Krushna-a" target="_blank" rel="noreferrer" class="link-underline">GitHub ↗</a>
+          <a href="resume.pdf" target="_blank" rel="noreferrer" class="link-muted">Resume ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-top-tags mono muted tiny">
+          <span>[01] BUILDER</span>
+          <span>[02] SYSTEMS ENGINEER</span>
+        </div>
+
+        <figure class="portrait-frame">
+          <img
+            src="portrait.png"
+            alt="Krushna Dinkar Boinwad"
+            class="portrait-img"
+          />
+          <figcaption class="portrait-caption mono tiny muted">
+            <span>VIT Pune 2028</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-bottom-tags mono muted tiny">
+          <span>18.5204° N, 73.8567° E</span>
+          <span>FFE Scholar · vCloudOps CP Head</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLAGSHIP PROJECTS -->
+    <section id="work" class="section split-section">
+      <aside class="sidebar">
+        <div class="sticky-box">
+          <h2 class="eyebrow">PROJECTS</h2>
+          <ol class="side-nav mono small">
+            <li><a href="#concurrent-cache">Concurrent Cache</a></li>
+            <li><a href="#minisql">MiniSQL</a></li>
+            <li><a href="#empay">EmPay</a></li>
+            <li><a href="#kernelsense">KernelSense</a></li>
+          </ol>
+        </div>
+      </aside>
+
+      <div class="main-col">
+        <!-- PROJECT 01 -->
+        <article id="concurrent-cache" class="project">
+          <div class="project-header">
+            <h3>Concurrent Cache</h3>
+            <p class="project-lead">
+              A zero-dependency, bounded, TTL-aware concurrent cache in C++14 whose reads never take a lock.
+            </p>
+          </div>
+          <div class="project-meta mono small muted">
+            <span>C++14 · Multithreading · Concurrency · Lock-Free Systems · Window-TinyLFU</span>
+            <a href="https://github.com/Krushna-a/concurrent_cache" target="_blank" rel="noreferrer" class="link-underline">GitHub ↗</a>
+          </div>
+
+          <figure class="diagram-box">
+            <svg viewBox="0 0 820 155" class="diagram-svg">
+              <rect x="8" y="20" width="155" height="98" fill="none" stroke="#141413" stroke-width="1" />
+              <text x="18" y="42" fill="#5c5b57">READ PATH (NO LOCK)</text>
+              <text x="18" y="66" fill="#141413">Reader 1..8 Threads</text>
+              <text x="18" y="86" fill="#5c5b57">Striped Read Buffers</text>
+              <text x="18" y="104" fill="#5c5b57">≤ 1 CAS · 64B padded</text>
+
+              <line x1="163" y1="69" x2="210" y2="69" stroke="#141413" stroke-width="1" />
+              <polygon points="210,69 202,65 202,73" fill="#141413" />
+
+              <rect x="210" y="20" width="160" height="98" fill="none" stroke="#141413" stroke-width="1" />
+              <text x="220" y="42" fill="#5c5b57">WRITE PATH</text>
+              <text x="220" y="66" fill="#141413">Bounded MPSC Buffer</text>
+              <text x="220" y="86" fill="#5c5b57">Decoupled metadata</text>
+              <text x="220" y="104" fill="#5c5b57">Zero reader blocking</text>
+
+              <line x1="370" y1="69" x2="415" y2="69" stroke="#141413" stroke-width="1" />
+              <polygon points="415,69 407,65 407,73" fill="#141413" />
+
+              <rect x="415" y="12" width="395" height="114" fill="none" stroke="#141413" stroke-width="1" stroke-dasharray="4 3" />
+              <text x="428" y="34" fill="#5c5b57">WINDOW-TINYLFU EVICTION &amp; ADMISSION</text>
+              <rect x="428" y="46" width="102" height="64" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="438" y="70" fill="#141413">Window LRU</text>
+              <text x="438" y="90" fill="#5c5b57">1% capacity</text>
+
+              <rect x="542" y="46" width="118" height="64" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="552" y="68" fill="#141413">Count-Min</text>
+              <text x="552" y="84" fill="#5c5b57">4-bit · 4 hashes</text>
+              <text x="552" y="100" fill="#5c5b57">O(1) space/key</text>
+
+              <rect x="672" y="46" width="124" height="64" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="682" y="68" fill="#141413">Segmented LRU</text>
+              <text x="682" y="84" fill="#5c5b57">80% Protected</text>
+              <text x="682" y="100" fill="#5c5b57">20% Probation</text>
+            </svg>
+            <figcaption class="mono tiny muted">
+              Fig. 1 — Lock-free read recording, bounded MPSC writes, and Window-TinyLFU admission.
+            </figcaption>
+          </figure>
+
+          <div class="case-grid">
+            <div class="case-label mono tiny muted">PROBLEM</div>
+            <div class="case-body">
+              Classic LRU caches mutate a shared recency list on every read, forcing threads to serialize on a global lock and collapsing throughput as core counts scale.
+            </div>
+
+            <div class="case-label mono tiny muted">WHAT I BUILT</div>
+            <ul class="case-list">
+              <li>Decoupled hash storage from eviction metadata using Striped Read Buffers and a bounded MPSC Write Buffer.</li>
+              <li>Implemented Window-TinyLFU (1% window, 80% protected, 20% probation) backed by a 4-bit Count-Min Sketch (4 hash functions, O(1) space/key) for scan-resistant admission.</li>
+              <li>Eliminated false sharing via 64-byte cache-line padding and added nanosecond-precision TTL expiration.</li>
+            </ul>
+
+            <div class="case-label mono tiny muted">THE DECISION</div>
+            <div class="case-body">
+              <strong>Decouple reads from eviction metadata.</strong> Keeping the read path strictly lock-free (at most 1 CAS) ensures throughput scales cleanly across 1, 4, and 8 threads under Zipfian read-heavy (100%) and mixed (75/25) workloads.
+            </div>
+
+            <div class="case-label mono tiny muted">OUTCOME</div>
+            <div class="metrics-row">
+              <div><strong class="mono">O(1) / ≤1 CAS</strong><span>Lock-free read path</span></div>
+              <div><strong class="mono">64-byte</strong><span>Cache-line padded</span></div>
+              <div><strong class="mono">1 / 4 / 8 threads</strong><span>Zipfian &amp; 75/25 validated</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 02 -->
+        <article id="minisql" class="project">
+          <div class="project-header">
+            <h3>MiniSQL</h3>
+            <p class="project-lead">
+              An in-memory relational database engine written from scratch in modern C++17.
+            </p>
+          </div>
+          <div class="project-meta mono small muted">
+            <span>C++17 · B-Tree Indexing · ACID Transactions · Query Optimizer · 3,000+ LOC</span>
+            <a href="https://github.com/Krushna-a/minisql" target="_blank" rel="noreferrer" class="link-underline">GitHub ↗</a>
+          </div>
+
+          <figure class="diagram-box">
+            <svg viewBox="0 0 820 110" class="diagram-svg">
+              <rect x="8" y="20" width="120" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="18" y="48" fill="#141413">SQL Query</text>
+              <text x="18" y="66" fill="#5c5b57">SELECT / JOIN</text>
+              <line x1="128" y1="52" x2="150" y2="52" stroke="#141413" stroke-width="1" />
+
+              <rect x="150" y="20" width="130" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="160" y="48" fill="#141413">Lexer &amp; Parser</text>
+              <text x="160" y="66" fill="#5c5b57">Recursive Descent</text>
+              <line x1="280" y1="52" x2="302" y2="52" stroke="#141413" stroke-width="1" />
+
+              <rect x="302" y="20" width="140" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="312" y="48" fill="#141413">Cost Optimizer</text>
+              <text x="312" y="66" fill="#5c5b57">B-Tree Selection</text>
+              <line x1="442" y1="52" x2="464" y2="52" stroke="#141413" stroke-width="1" />
+
+              <rect x="464" y="20" width="140" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="474" y="48" fill="#141413">Volcano Exec</text>
+              <text x="474" y="66" fill="#5c5b57">next() Pull Model</text>
+              <line x1="604" y1="52" x2="626" y2="52" stroke="#141413" stroke-width="1" />
+
+              <rect x="626" y="20" width="186" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="636" y="48" fill="#141413">B-Tree &amp; ACID</text>
+              <text x="636" y="66" fill="#5c5b57">BEGIN/COMMIT/ROLLBACK</text>
+            </svg>
+            <figcaption class="mono tiny muted">
+              Fig. 2 — End-to-end SQL execution pipeline, B-tree indexing, and ACID transaction control.
+            </figcaption>
+          </figure>
+
+          <div class="case-grid">
+            <div class="case-label mono tiny muted">PROBLEM</div>
+            <div class="case-body">
+              Most developers treat relational databases as black boxes. Understanding query execution, indexing, and transaction safety requires building the entire pipeline from raw SQL text to storage.
+            </div>
+
+            <div class="case-label mono tiny muted">WHAT I BUILT</div>
+            <ul class="case-list">
+              <li>3,000+ LOC (17 files, 411 KB binary) in modern C++17 (std::variant, std::unique_ptr, strict RAII).</li>
+              <li>Custom SQL lexer, recursive descent parser, cost-aware query optimizer, and Volcano-style executor.</li>
+              <li>B-tree indexing and fault-tolerant ACID transactions supporting JOIN, GROUP BY, ORDER BY, and aggregates.</li>
+            </ul>
+
+            <div class="case-label mono tiny muted">THE DECISION</div>
+            <div class="case-body">
+              <strong>Modern C++17 with strict RAII over garbage-collected runtimes.</strong> Controlling memory layout directly eliminated interpreter overhead and cut memory consumption by 8×.
+            </div>
+
+            <div class="case-label mono tiny muted">OUTCOME</div>
+            <div class="metrics-row">
+              <div><strong class="mono">10–50×</strong><span>Speedup vs Python (0.05ms lookup)</span></div>
+              <div><strong class="mono">8× lower</strong><span>Memory (15 MB vs 120 MB)</span></div>
+              <div><strong class="mono">65ms</strong><span>1K×1K JOIN (13× faster)</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 03 -->
+        <article id="empay" class="project">
+          <div class="project-header">
+            <h3>EmPay</h3>
+            <p class="project-lead">
+              An autonomous, AI-powered e-commerce revenue recovery platform with deterministic margin protection.
+            </p>
+          </div>
+          <div class="project-meta mono small muted">
+            <span>ReactJS · Node.js · Express · MongoDB · Gemini API · Razorpay</span>
+            <a href="https://github.com/Krushna-a/empay" target="_blank" rel="noreferrer" class="link-underline">GitHub ↗</a>
+          </div>
+
+          <figure class="diagram-box">
+            <svg viewBox="0 0 820 110" class="diagram-svg">
+              <rect x="8" y="20" width="180" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="18" y="48" fill="#141413">Abandoned Cart</text>
+              <text x="18" y="66" fill="#5c5b57">10,000+ active sessions</text>
+              <line x1="188" y1="52" x2="212" y2="52" stroke="#141413" stroke-width="1" />
+
+              <rect x="212" y="20" width="185" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="222" y="48" fill="#141413">Deterministic COGS</text>
+              <text x="222" y="66" fill="#5c5b57">Pre-LLM margin check</text>
+              <line x1="397" y1="52" x2="421" y2="52" stroke="#141413" stroke-width="1" />
+
+              <rect x="421" y="20" width="175" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="431" y="48" fill="#141413">Gemini Negotiation</text>
+              <text x="431" y="66" fill="#5c5b57">-85% API token cost</text>
+              <line x1="596" y1="52" x2="620" y2="52" stroke="#141413" stroke-width="1" />
+
+              <rect x="620" y="20" width="192" height="65" fill="#eceae2" stroke="#141413" stroke-width="1" />
+              <text x="630" y="48" fill="#141413">Atomic FIFO Escrow</text>
+              <text x="630" y="66" fill="#5c5b57">Dual-Txn · 1,000+ QPS</text>
+            </svg>
+            <figcaption class="mono tiny muted">
+              Fig. 3 — Pre-LLM deterministic COGS guardrails and atomic dual-transaction FIFO escrow.
+            </figcaption>
+          </figure>
+
+          <div class="case-grid">
+            <div class="case-label mono tiny muted">PROBLEM</div>
+            <div class="case-body">
+              Letting LLMs negotiate e-commerce discounts autonomously risks margin-destroying offers, high API bills, and race conditions during high-concurrency inventory allocation.
+            </div>
+
+            <div class="case-label mono tiny muted">WHAT I BUILT</div>
+            <ul class="case-list">
+              <li>Multi-tiered revenue recovery backend with RESTful APIs and cron-governed state management supporting 10,000+ active cart sessions.</li>
+              <li>Margin-bounded negotiation engine running deterministic COGS checks before invoking the LLM.</li>
+              <li>Escrow pre-order state machine with FIFO allocation using MongoDB atomic dual-transactions.</li>
+            </ul>
+
+            <div class="case-label mono tiny muted">OUTCOME</div>
+            <div class="metrics-row">
+              <div><strong class="mono">+22%</strong><span>Cart conversion uplift</span></div>
+              <div><strong class="mono">-85%</strong><span>Lower LLM API costs</span></div>
+              <div><strong class="mono">1,000+ QPS</strong><span>Zero state corruption</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 04 -->
+        <article id="kernelsense" class="project project-last">
+          <div class="project-header">
+            <h3>KernelSense</h3>
+            <p class="project-lead">
+              A cross-platform natural-language OS diagnostics and process management engine.
+            </p>
+          </div>
+          <div class="project-meta mono small muted">
+            <span>Python · Operating Systems · Process Management · Security · CLI</span>
+            <a href="https://github.com/Krushna-a/KernelSense---AI-Operating-System-Assistant" target="_blank" rel="noreferrer" class="link-underline">GitHub ↗</a>
+          </div>
+          <div class="case-grid">
+            <div class="case-label mono tiny muted">WHAT I BUILT</div>
+            <div class="case-body">
+              Real-time natural-language CPU, RAM, disk, and network profiling across Windows and Linux, guarded by a <strong>5-tier security risk model</strong> (SAFE to CRITICAL), explicit user-approval gates, hardcoded kernel protection (<code class="mono">lsass.exe</code>, <code class="mono">systemd</code>, <code class="mono">init</code>), and structured JSON/text audit logging.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ENGINEERING -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="eyebrow">ENGINEERING</h2>
+        <span class="mono tiny muted">Projection room</span>
+      </div>
+      <p class="serif italic lead-quote">
+        Systems, performance, and the cost of things, each tied to the work that proves it.
+      </p>
+
+      <div class="grid-2">
+        <div class="domain-item">
+          <div class="domain-top">
+            <h3><span class="mono tiny muted">01.</span> Concurrency</h3>
+            <span class="mono tiny muted">Concurrent Cache</span>
+          </div>
+          <p class="muted small">Lock-free O(1) read paths, CAS operations, 64-byte cache-line padding.</p>
+        </div>
+
+        <div class="domain-item">
+          <div class="domain-top">
+            <h3><span class="mono tiny muted">02.</span> Storage &amp; Indexing</h3>
+            <span class="mono tiny muted">MiniSQL</span>
+          </div>
+          <p class="muted small">B-tree indexing, cost-aware query optimization, Volcano-style execution.</p>
+        </div>
+
+        <div class="domain-item">
+          <div class="domain-top">
+            <h3><span class="mono tiny muted">03.</span> Transactions &amp; State</h3>
+            <span class="mono tiny muted">MiniSQL · EmPay</span>
+          </div>
+          <p class="muted small">ACID BEGIN/COMMIT/ROLLBACK and MongoDB atomic dual-transactions at 1,000+ QPS.</p>
+        </div>
+
+        <div class="domain-item">
+          <div class="domain-top">
+            <h3><span class="mono tiny muted">04.</span> OS &amp; Security</h3>
+            <span class="mono tiny muted">KernelSense</span>
+          </div>
+          <p class="muted small">Cross-platform process profiling with 5-tier risk gates and hardcoded kernel guards.</p>
+        </div>
+
+        <div class="domain-item">
+          <div class="domain-top">
+            <h3><span class="mono tiny muted">05.</span> Algorithms &amp; CP</h3>
+            <span class="mono tiny muted">LeetCode · ICPC</span>
+          </div>
+          <p class="muted small">LeetCode Knight (1938, Top 3%, 813 solved). ICPC Prelims 2026 AIR 1322. CodeChef 3★ · Codeforces Pupil.</p>
+        </div>
+
+        <div class="domain-item">
+          <div class="domain-top">
+            <h3><span class="mono tiny muted">06.</span> Languages &amp; Tools</h3>
+            <span class="mono tiny muted">Everyday</span>
+          </div>
+          <p class="muted small">C++, C, Python, Java, SQL, JavaScript (ES6+). Node.js, Express, ReactJS, MongoDB, MySQL, Linux, Git, GCC.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COMPETITIVE PROGRAMMING -->
+    <section id="cp" class="section">
+      <div class="section-head">
+        <h2 class="eyebrow">COMPETITIVE PROGRAMMING</h2>
+        <span class="mono tiny muted">LeetCode Knight · ICPC Prelims · CodeChef 3★ · Codeforces Pupil</span>
+      </div>
+      <h3 class="section-title">Algorithms &amp; Problem Solving</h3>
+      <p class="section-intro">
+        1,000+ algorithmic problems solved across LeetCode, Codeforces, CodeChef, and CSES. Ranked in
+        the global top 3% on LeetCode and 4th highest-ranked team from VIT Pune in ICPC Prelims 2026.
+      </p>
+
+      <div class="links-row mono tiny">
+        <a href="https://leetcode.com/u/krushnaa_a/" target="_blank" rel="noreferrer" class="link-underline">LeetCode (krushnaa_a) ↗</a>
+        <a href="https://codeforces.com/profile/Krushna_boinwad" target="_blank" rel="noreferrer" class="link-underline">Codeforces ↗</a>
+        <a href="https://www.codechef.com/users/krushnaa_a" target="_blank" rel="noreferrer" class="link-underline">CodeChef ↗</a>
+        <a href="https://github.com/Krushna-a" target="_blank" rel="noreferrer" class="link-underline">GitHub ↗</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="cp-card">
+          <div>
+            <div class="cp-top mono tiny muted"><span>1.</span><span>1938 · Top 3%</span></div>
+            <h4>LeetCode Knight</h4>
+            <p class="muted small">813 problems solved (Beats 99.8%) — 225 Easy, 461 Medium, 127 Hard. 1,786 submissions, 61.9% acceptance.</p>
+          </div>
+          <div class="cp-foot mono tiny"><a href="https://leetcode.com/u/krushnaa_a/" target="_blank" rel="noreferrer">krushnaa_a ↗</a></div>
+        </div>
+
+        <div class="cp-card">
+          <div>
+            <div class="cp-top mono tiny muted"><span>2.</span><span>AIR 1322</span></div>
+            <h4>ICPC Prelims 2026</h4>
+            <p class="muted small">Solved 4/10 problems (personally solved 2), finishing as the 4th highest-ranked team from VIT Pune.</p>
+          </div>
+          <div class="cp-foot mono tiny muted">Oct 2026</div>
+        </div>
+
+        <div class="cp-card">
+          <div>
+            <div class="cp-top mono tiny muted"><span>3.</span><span>3★ (1661) · Pupil (1322)</span></div>
+            <h4>CodeChef &amp; Codeforces</h4>
+            <p class="muted small">Consistent rated participation across Div. 2/3 rounds and CodeChef Starters, complementing weekly LeetCode contests.</p>
+          </div>
+          <div class="cp-foot mono tiny muted">1,000+ total solved</div>
+        </div>
+
+        <div class="cp-card">
+          <div>
+            <div class="cp-top mono tiny muted"><span>4.</span><span>4/4 Solves · Top 1.1K</span></div>
+            <h4>Contest Performance</h4>
+            <p class="muted small">Peak global finishes: Rank 1,056 (Weekly 527), Rank 1,169 with a 4/4 clear (Biweekly 194), Rank 1,361 (Biweekly 197).</p>
+          </div>
+          <div class="cp-foot mono tiny muted">LeetCode Contests</div>
+        </div>
+
+        <div class="cp-card">
+          <div>
+            <div class="cp-top mono tiny muted"><span>5.</span><span>C++17 / STL</span></div>
+            <h4>Algorithmic Depth</h4>
+            <p class="muted small">Segment Trees, Binary Lifting, Tarjan’s SCC, Kosaraju, Dijkstra, Trie, Treap, KMP, Z-Algorithm, Manacher, Bitmask DP.</p>
+          </div>
+          <div class="cp-foot mono tiny muted">Core Templates</div>
+        </div>
+
+        <div class="cp-card">
+          <div>
+            <div class="cp-top mono tiny muted"><span>6.</span><span>CP Head · Hacktoberfest '25</span></div>
+            <h4>Leadership &amp; Open Source</h4>
+            <p class="muted small">CP Head at vCloudOps Club, VIT Pune (mentored 50+ students). Top 5% globally in Hacktoberfest '25 (8 merged PRs).</p>
+          </div>
+          <div class="cp-foot mono tiny muted">VIT Pune · Remote</div>
+        </div>
+      </div>
+
+      <!-- COMPACT LEDGER -->
+      <div class="ledger-wrap">
+        <h4 class="eyebrow">CONTEST LOG &amp; NOTABLE HARD SOLVES : 16 HIGHLIGHTS</h4>
+        <ol class="ledger">
+          <li><span class="mono tiny muted">01.</span><strong class="mono tiny">Biweekly 194</strong><span class="muted small">4/4 solved · Rank 1,169 · 01:14:49 (Oct 24, 2026)</span></li>
+          <li><span class="mono tiny muted">02.</span><strong class="mono tiny">Weekly 527</strong><span class="muted small">3/4 solved · Rank 1,056 · 00:57:51 (Nov 8, 2026)</span></li>
+          <li><span class="mono tiny muted">03.</span><strong class="mono tiny">Biweekly 197</strong><span class="muted small">3/4 solved · Rank 1,361 · 01:01:15 (Dec 5, 2026)</span></li>
+          <li><span class="mono tiny muted">04.</span><strong class="mono tiny">Weekly 524</strong><span class="muted small">3/4 solved · Rank 2,876 · 01:03:57 (Oct 18, 2026)</span></li>
+          <li><span class="mono tiny muted">05.</span><strong class="mono tiny">Biweekly 195</strong><span class="muted small">3/4 solved · Rank 3,018 · 01:29:08 (Nov 7, 2026)</span></li>
+          <li><span class="mono tiny muted">06.</span><strong class="mono tiny">Weekly 522</strong><span class="muted small">3/4 solved · Rank 3,564 · 01:19:36 (Oct 4, 2026)</span></li>
+          <li><span class="mono tiny muted">07.</span><strong class="mono tiny">Weekly 525</strong><span class="muted small">3/4 solved · Rank 3,840 · 00:59:36 (Oct 25, 2026)</span></li>
+          <li><span class="mono tiny muted">08.</span><strong class="mono tiny">LC #3841</strong><span class="muted small">Palindromic Path Queries in a Tree (Hard · Binary Lifting)</span></li>
+          <li><span class="mono tiny muted">09.</span><strong class="mono tiny">LC #1483</strong><span class="muted small">Kth Ancestor of a Tree Node (Hard · Binary Lifting)</span></li>
+          <li><span class="mono tiny muted">10.</span><strong class="mono tiny">LC #2097</strong><span class="muted small">Valid Arrangement of Pairs (Hard · Eulerian Path)</span></li>
+          <li><span class="mono tiny muted">11.</span><strong class="mono tiny">LC #1203</strong><span class="muted small">Sort Items by Groups Respecting Dependencies (Hard · Topo Sort)</span></li>
+          <li><span class="mono tiny muted">12.</span><strong class="mono tiny">LC #3420</strong><span class="muted small">Count Non-Decreasing Subarrays After K Ops (Hard · Monotonic Queue)</span></li>
+          <li><span class="mono tiny muted">13.</span><strong class="mono tiny">LC #2911</strong><span class="muted small">Minimum Changes to Make K Semi-palindromes (Hard · DP)</span></li>
+          <li><span class="mono tiny muted">14.</span><strong class="mono tiny">LC #3041</strong><span class="muted small">Maximize Consecutive Elements After Modification (Hard · DP)</span></li>
+          <li><span class="mono tiny muted">15.</span><strong class="mono tiny">LC #1606</strong><span class="muted small">Find Servers That Handled Most Requests (Hard · Ordered Set)</span></li>
+          <li><span class="mono tiny muted">16.</span><strong class="mono tiny">LC #2301</strong><span class="muted small">Match Substring After Replacement (Hard · String Matching)</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CHRONOLOGY -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2 class="eyebrow">CHRONOLOGY</h2>
+        <span class="mono tiny muted">Pune, 2021 to 2028</span>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-row">
+          <div class="serif italic year">2021</div>
+          <div><strong>Class X (SSC), Mahatma Jyotiba Phule High School</strong><p class="muted small">95%</p></div>
+        </div>
+        <div class="timeline-row">
+          <div class="serif italic year">2023</div>
+          <div><strong>Class XII (HSC Science), Mahatma Jyotiba Phule High School</strong><p class="muted small">78.83%</p></div>
+        </div>
+        <div class="timeline-row">
+          <div class="serif italic year">2024</div>
+          <div><strong>B.Tech in AI &amp; Data Science, VIT Pune</strong><p class="muted small">CGPA 8.89/10 · Foundation For Excellence (FFE) Scholar</p></div>
+        </div>
+        <div class="timeline-row">
+          <div class="serif italic year">2025</div>
+          <div><strong>Hacktoberfest '25</strong><p class="muted small">Top 5% global contributor · 8 merged PRs across 3 repositories</p></div>
+        </div>
+        <div class="timeline-row">
+          <div class="serif italic year">2026</div>
+          <div><strong>Systems &amp; CP Milestones</strong><p class="muted small">Built Concurrent Cache, MiniSQL, EmPay, KernelSense · ICPC Prelims AIR 1322 · LeetCode Knight (1938) · CP Head at vCloudOps Club</p></div>
+        </div>
+        <div class="timeline-row">
+          <div class="serif italic year">2028</div>
+          <div><strong>B.Tech, Expected Graduation</strong><p class="muted small">Vishwakarma Institute of Technology, Pune</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: NOTES -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="eyebrow">NOTES</h2>
+        <span class="mono tiny muted">Reading room</span>
+      </div>
+      <p class="muted small">Engineering notes in progress. Nothing is published yet; these are the four being written.</p>
+
+      <div class="grid-2" style="margin-top: 2.5rem;">
+        <div class="domain-item">
+          <div class="mono tiny muted">1. Concurrency · In progress</div>
+          <h3 style="margin-top: 0.4rem;">Lock-Free Reads in C++14</h3>
+          <p class="muted small">Striped read buffers, CAS overhead, and eliminating false sharing with 64-byte cache-line padding.</p>
+        </div>
+        <div class="domain-item">
+          <div class="mono tiny muted">2. Databases · In progress</div>
+          <h3 style="margin-top: 0.4rem;">Inside a 3,000-LOC SQL Engine</h3>
+          <p class="muted small">Building a recursive descent parser, B-tree index, and Volcano-style executor from scratch in C++17.</p>
+        </div>
+        <div class="domain-item">
+          <div class="mono tiny muted">3. Backend Systems · In progress</div>
+          <h3 style="margin-top: 0.4rem;">Deterministic Guardrails for LLM Apps</h3>
+          <p class="muted small">Why pre-LLM COGS checks and MongoDB atomic dual-transactions matter in production.</p>
+        </div>
+        <div class="domain-item">
+          <div class="mono tiny muted">4. Operating Systems · In progress</div>
+          <h3 style="margin-top: 0.4rem;">Safe AI Diagnostics</h3>
+          <p class="muted small">Designing a 5-tier approval model to keep natural-language OS tools away from systemd and lsass.exe.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: STATEMENT -->
+    <section class="section">
+      <div class="section-head">
+        <h2 class="eyebrow">STATEMENT</h2>
+        <span class="mono tiny muted">In his own words</span>
+      </div>
+      <div class="statement-body">
+        <p class="serif italic lead-quote">
+          The part of engineering I keep returning to is turning theoretical CS fundamentals into fast, deterministic systems.
+        </p>
+        <p>
+          A cache read path that never takes a lock. A relational database engine written from scratch in C++17. An AI negotiation backend bounded by deterministic math and atomic transactions. I’m a B.Tech student at VIT Pune, a Foundation For Excellence (FFE) Scholar, and the Competitive Programming Head at vCloudOps Club.
+        </p>
+        <p>
+          Competitive programming taught me to respect time and space complexity. Systems programming taught me to care about cache lines, memory footprints, and failure modes. I primarily work in C++, Python, and JavaScript.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 8: CONTACT -->
+    <section id="contact" class="section section-last">
+      <h2 class="eyebrow">CONTACT</h2>
+      <p class="serif italic contact-title">Have something worth building?</p>
+      <p class="muted">Glad to talk about systems, C++, backend engineering, and internship opportunities.</p>
+      <div class="cta-row">
+        <a href="mailto:krushnaboinwad70@gmail.com" class="btn-primary">Email me</a>
+        <a href="https://www.linkedin.com/in/krushna-boinwad-8a5a72275/" target="_blank" rel="noreferrer" class="link-underline">Message on LinkedIn ↗</a>
+      </div>
+      <div class="links-row mono tiny muted" style="margin-top: 2.5rem;">
+        <a href="https://github.com/Krushna-a" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/krushna-boinwad-8a5a72275/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://leetcode.com/u/krushnaa_a/" target="_blank" rel="noreferrer">LeetCode</a>
+        <a href="https://codeforces.com/profile/Krushna_boinwad" target="_blank" rel="noreferrer">Codeforces</a>
+        <a href="https://www.codechef.com/users/krushnaa_a" target="_blank" rel="noreferrer">CodeChef</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono tiny muted">
+    Krushna Dinkar Boinwad · Pune, India · 2026
+  </footer>
+</body>
 </html>

@@ -1,16 +1,64 @@
-# React + Vite
+# Krushna Dinkar Boinwad - Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Minimalist, editorial-style developer portfolio showcasing systems engineering projects, competitive programming achievements, and technical expertise.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Hosted on Vercel: [Your Portfolio URL]
 
-## React Compiler
+## 📋 Sections
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Entrance Hall** - Hero introduction with portrait
+- **Flagship Projects** - 4 detailed case studies with technical diagrams
+- **Engineering** - Core competencies and expertise
+- **Competitive Programming** - LeetCode Knight, ICPC, contest achievements
+- **Chronology** - Educational timeline
+- **Notes** - Technical articles in progress
+- **Contact** - Professional links and resume
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Pure HTML5 & CSS3
+- Google Fonts (Inter, JetBrains Mono, Newsreader)
+- Vanilla JavaScript for smooth scrolling
+- No frameworks or build tools required
+
+## 🎨 Design
+
+- Editorial minimalist aesthetic with museum-like spacing
+- Sticky navigation with smooth scrolling
+- Responsive grid layouts
+- Technical SVG diagrams
+- Print-optimized CSS
+
+## 📱 Responsive
+
+Fully responsive design optimized for:
+- Desktop (1140px max-width)
+- Tablet (768px breakpoint)
+- Mobile (480px and below)
+
+## 🌐 Deployment
+
+This portfolio is configured for Vercel deployment. Any push to the main branch will automatically trigger a new deployment.
+
+## 📄 Files
+
+- `index.html` - Main HTML structure
+- `style.css` - Complete styling with design system
+- `portrait.png` - Profile image
+- `resume.pdf` - Resume document
+
+## 👨‍💻 Author
+
+**Krushna Dinkar Boinwad**  
+Software Engineer & Systems Builder  
+VIT Pune | B.Tech AI & Data Science (2024-2028)
+
+- GitHub: [@Krushna-a](https://github.com/Krushna-a)
+- LinkedIn: [krushna-boinwad](https://www.linkedin.com/in/krushna-boinwad-8a5a72275/)
+- LeetCode: [krushnaa_a](https://leetcode.com/u/krushnaa_a/)
+
+---
+
+*Built with precision. Designed for clarity.*
